@@ -46,7 +46,7 @@ const PROJECTS = [
     popularity: 950,     // estimado (longa de cinema, 2019; trilha premiada)
     type: "Trilha",
     year: 2019,
-    room: "",            // [CONFIRMAR] estúdio
+    room: "A",
     services: ["Gravação da trilha completa"],
     note: "Trilha sonora completa gravada no NaCena, vencedora do Kikito de Ouro no Festival de Gramado.",
     cover: "/img/projetos/simonal.jpg",   // provisória (imagem do trailer); trocar pelo pôster
