@@ -6,6 +6,10 @@
   <title>Contato e orçamento | Nacena Studios</title>
   <meta name="description" content="Peça um orçamento para gravar, mixar ou masterizar no Nacena Studios, em São Paulo. Resposta pelo WhatsApp com valores e datas.">
   <link rel="canonical" href="https://nacenastudios.com/orcamento.html">
+  <!-- Versões em português e em inglês (/en/) desta página -->
+  <link rel="alternate" hreflang="pt-BR" href="https://nacenastudios.com/orcamento.html">
+  <link rel="alternate" hreflang="en" href="https://nacenastudios.com/en/orcamento.html">
+  <link rel="alternate" hreflang="x-default" href="https://nacenastudios.com/orcamento.html">
   <!-- Prévia ao compartilhar (WhatsApp, Instagram, Facebook…) -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Nacena Studios">
@@ -102,21 +106,23 @@
   // Cada toque marca/desmarca um dia. Dias seguidos aparecem juntos no resumo ("10 a 12/11").
   const days = new Set();
   const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  const brDate = (s) => s.split("-").reverse().join("/");
+  // Datas no formato do idioma da página: 25/11/2026 (PT) ou 11/25/2026 (EN).
+  const brDate = (s) => { const [y, m, d] = s.split("-"); return L(`${d}/${m}/${y}`, `${m}/${d}/${y}`); };
   const nextDay = (s) => { const d = new Date(s + "T12:00"); d.setDate(d.getDate() + 1); return iso(d); };
   const pickedText = () => {
     const list = [...days].sort(), out = [];
     for (let i = 0; i < list.length; i++) {
       let j = i;
       while (j + 1 < list.length && list[j + 1] === nextDay(list[j])) j++;
-      out.push(j > i ? `${brDate(list[i])} a ${brDate(list[j])}` : brDate(list[i]));
+      out.push(j > i ? `${brDate(list[i])} ${L("a", "to")} ${brDate(list[j])}` : brDate(list[i]));
       i = j;
     }
     return out.join(", ");
   };
   const today = new Date(); today.setHours(0, 0, 0, 0);
   let view = new Date(today.getFullYear(), today.getMonth(), 1);
-  const MONTHS = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+  const MONTHS = L(["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"],
+    ["January","February","March","April","May","June","July","August","September","October","November","December"]);
   function drawCal() {
     document.getElementById("cal-title").textContent = `${MONTHS[view.getMonth()]} ${view.getFullYear()}`;
     const first = view.getDay(), total = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
@@ -161,7 +167,10 @@
   const pre = new URLSearchParams(location.search).get("sala");
   if (pre) document.querySelector(`#room button[data-v="${CSS.escape(pre.toUpperCase())}"]`)?.click();
   // vindo da página de serviços (?servico=Mixagem) já marca o serviço
-  const svc = new URLSearchParams(location.search).get("servico");
+  // (o mesmo link vale nos dois idiomas: troca o nome do serviço para o idioma da página)
+  const SVC = { "Gravação": "Recording", "Mixagem": "Mixing", "Masterização": "Mastering", "Outro": "Other" };
+  const svcRaw = new URLSearchParams(location.search).get("servico");
+  const svc = svcRaw && (LANG === "en" ? SVC[svcRaw] || svcRaw : Object.keys(SVC).find((k) => SVC[k] === svcRaw) || svcRaw);
   if (svc) [...document.querySelectorAll("#service button")].find((b) => b.textContent === svc)?.click();
 
   // ---------- aviso por e-mail ----------
@@ -175,7 +184,7 @@
       body: JSON.stringify({ ...fields, _template: "table", _captcha: "false" }),
     });
     const data = await r.json().catch(() => ({}));
-    if (!r.ok || data.success === "false" || data.success === false) throw new Error(data.message || "Falha no e-mail");
+    if (!r.ok || data.success === "false" || data.success === false) throw new Error(data.message || L("Falha no e-mail", "E-mail failed"));
     return data;
   }
 
@@ -186,14 +195,14 @@
     const btn = form.querySelector('button[type="submit"]');
     // Diz exatamente o que falta e marca os campos (some ao preencher).
     const missing = [
-      [!v("name"), "seu nome", "name"],
-      [v("phone").replace(/\D/g, "").length < 8, v("phone") ? "um WhatsApp válido (com DDD)" : "seu WhatsApp", "phone"],
-      [!chosen.service, "o que você quer fazer", "service"],
+      [!v("name"), L("seu nome", "your name"), "name"],
+      [v("phone").replace(/\D/g, "").length < 8, v("phone") ? L("um WhatsApp válido (com DDD)", "a valid WhatsApp number (with country code)") : L("seu WhatsApp", "your WhatsApp"), "phone"],
+      [!chosen.service, L("o que você quer fazer", "what you'd like to do"), "service"],
     ].filter(([miss]) => miss);
     document.querySelectorAll(".cc-form .missing").forEach((el) => el.classList.remove("missing"));
     if (missing.length) {
       const names = missing.map(([, label]) => label);
-      err.textContent = `Falta ${names.length > 1 ? names.slice(0, -1).join(", ") + " e " + names.at(-1) : names[0]}.`;
+      err.textContent = `${L("Falta", "Missing:")} ${names.length > 1 ? names.slice(0, -1).join(", ") + L(" e ", " and ") + names.at(-1) : names[0]}.`;
       missing.forEach(([, , id]) => document.getElementById(id).closest(".field").classList.add("missing"));
       document.getElementById(missing[0][2]).closest(".field").scrollIntoView({ behavior: "smooth", block: "center" });
       return;
@@ -201,30 +210,31 @@
     // Resumo completo do pedido, que já vai pronto para o WhatsApp do estúdio.
     // Mensagem pronta para o WhatsApp (o *texto* fica em negrito no WhatsApp). Só entra o que a pessoa preencheu.
     const linhas = [
-      ["Nome", v("name")],
-      ["Serviço", chosen.service],
-      ["Estúdio", chosen.room ? `Estúdio ${chosen.room}` : ""],
-      ["Datas", pickedText()],
-      ["Duração", chosen.hours ? `${chosen.hours} por dia` : ""],
+      [L("Nome", "Name"), v("name")],
+      [L("Serviço", "Service"), chosen.service],
+      [L("Estúdio", "Studio"), chosen.room ? `${L("Estúdio", "Studio")} ${chosen.room}` : ""],
+      [L("Datas", "Dates"), pickedText()],
+      [L("Duração", "Length"), chosen.hours ? `${chosen.hours} ${L("por dia", "per day")}` : ""],
       ["E-mail", v("email")],
-      ["Sobre o projeto", v("message")],
+      [L("Sobre o projeto", "About the project"), v("message")],
     ].filter(([, val]) => val).map(([k, val]) => `*${k}:* ${val}`).join("\n");
-    const resumo = `Olá, tudo bem? Vim pelo site e gostaria de um orçamento!\n\n*Orçamento detalhado*\n${linhas}`;
+    const resumo = L(`Olá, tudo bem? Vim pelo site e gostaria de um orçamento!\n\n*Orçamento detalhado*\n${linhas}`,
+      `Hi! I found you through your website and I'd like a quote.\n\n*Quote details*\n${linhas}`);
     const whatsUrl = `https://wa.me/5511999365624?text=${encodeURIComponent(resumo)}`;
     // Abre o WhatsApp na hora do clique (antes de qualquer espera, senão o navegador bloqueia a janela).
     // A pessoa só precisa tocar em "enviar" lá. O e-mail para a equipe segue em paralelo.
     window.open(whatsUrl, "_blank", "noopener");
-    btn.disabled = true; btn.textContent = "Enviando…"; err.textContent = "";
+    btn.disabled = true; btn.textContent = L("Enviando…", "Sending…"); err.textContent = "";
     try {
       // 1) e-mail para a equipe (FormSubmit, grátis) e 2) cópia no banco do site, quando houver servidor.
       //    Os dois seguem em segundo plano: a confirmação aparece em no máximo 3 s, mesmo se o FormSubmit
       //    estiver lento (o WhatsApp já abriu, então o pedido não se perde).
       const pending = Promise.allSettled([
         sendEmail({
-          _subject: `Novo pedido pelo site: ${v("name")} (${chosen.service})`,
+          _subject: `${L("Novo pedido pelo site", "Novo pedido pelo site (inglês)")}: ${v("name")} (${chosen.service})`,
           Nome: v("name"), WhatsApp: v("phone"), "E-mail": v("email") || "-", Serviço: chosen.service,
           Estúdio: chosen.room ? `Estúdio ${chosen.room}` : "-", Período: pickedText() || "-",
-          "Duração por dia": chosen.hours || "-", Projeto: v("message") || "-",
+          "Duração por dia": chosen.hours || "-", Projeto: v("message") || "-", Idioma: L("Português", "Inglês"),
           _replyto: v("email") || undefined,
         }),
         api("/api/quotes", {
@@ -239,12 +249,13 @@
       // Mesmo se o e-mail falhar, o pedido já foi aberto no WhatsApp: mostra a confirmação.
       form.innerHTML = `
         <div class="cc-done">
-          <h2>Quase lá, ${esc(v("name").split(" ")[0])}!</h2>
-          <p class="lead">Abrimos o WhatsApp do estúdio com o seu pedido já escrito. É só tocar em enviar por lá.</p>
-          <p style="margin-top:22px"><a class="btn lg cc-send" target="_blank" rel="noopener" href="${whatsUrl}">Abrir o WhatsApp de novo ↗</a></p>
+          <h2>${L("Quase lá", "Almost there")}, ${esc(v("name").split(" ")[0])}!</h2>
+          <p class="lead">${L("Abrimos o WhatsApp do estúdio com o seu pedido já escrito. É só tocar em enviar por lá.", "We opened the studio's WhatsApp with your request already written. Just tap send there.")}</p>
+          <p style="margin-top:22px"><a class="btn lg cc-send" target="_blank" rel="noopener" href="${whatsUrl}">${L("Abrir o WhatsApp de novo ↗", "Open WhatsApp again ↗")}</a></p>
+          <p class="cc-fallback">${L("O WhatsApp não abriu? Fale com a gente pelo", "WhatsApp didn't open? Reach us at")} <a class="link" href="tel:+5511999365624">+55 11 99936-5624</a> ${L("ou", "or")} <a class="link" href="mailto:atendimento@nacena.com.br">atendimento@nacena.com.br</a>.</p>
         </div>`;
     } catch (e) {
-      err.textContent = e.message; btn.disabled = false; btn.textContent = "Mandar no WhatsApp ↗";
+      err.textContent = e.message; btn.disabled = false; btn.textContent = L("Mandar no WhatsApp ↗", "Send on WhatsApp ↗");
     }
   });
 </script>

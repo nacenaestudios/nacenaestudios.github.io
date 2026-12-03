@@ -6,6 +6,10 @@
   <title>Estúdios de gravação em São Paulo | Nacena Studios</title>
   <meta name="description" content="Conheça os estúdios do Nacena Studios, em São Paulo: o Estúdio A, com salão de 120 m² e piano Yamaha C7, e o Estúdio C, com console SSL AWS.">
   <link rel="canonical" href="https://nacenastudios.com/estudios.html">
+  <!-- Versões em português e em inglês (/en/) desta página -->
+  <link rel="alternate" hreflang="pt-BR" href="https://nacenastudios.com/estudios.html">
+  <link rel="alternate" hreflang="en" href="https://nacenastudios.com/en/estudios.html">
+  <link rel="alternate" hreflang="x-default" href="https://nacenastudios.com/estudios.html">
   <!-- Prévia ao compartilhar (WhatsApp, Instagram, Facebook…) -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Nacena Studios">
@@ -41,8 +45,8 @@
 
 <script>
   document.getElementById("st-cards").innerHTML = STUDIOS.map((s) => `
-    <a href="/estudios/${s.slug}" data-reveal class="${s.unavailable ? "off" : ""}"><span>${esc(s.name)}</span><i aria-hidden="true">↗</i>${
-      s.unavailable ? `<small>${esc(s.tagline)} · indisponível no momento</small>` : ""}</a>`).join("");
+    <a href="${U(`/estudios/${s.slug}`)}" data-reveal class="${s.unavailable ? "off" : ""}"><span>${esc(T(s.name))}</span><i aria-hidden="true">↗</i>${
+      s.unavailable ? `<small>${esc(T(s.tagline))} · ${L("indisponível no momento", "currently unavailable")}</small>` : ""}</a>`).join("");
 </script>
 </body>
 </html>

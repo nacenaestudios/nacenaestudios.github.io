@@ -1,7 +1,14 @@
 // Cabeçalho, rodapé e utilitários compartilhados por todas as páginas.
 
+// Idioma: as páginas em /en/ são a versão em inglês (<html lang="en">, geradas por scripts/gerar_ingles.py).
+const LANG = document.documentElement.lang.startsWith("en") ? "en" : "pt";
+const L = (pt, en) => (LANG === "en" ? en : pt);
+const U = (path) => (LANG === "en" ? "/en" + path : path); // link interno no mesmo idioma
+// Textos que vêm dos dados (estudios.js, projetos.js, discografia.js): traduzidos por /i18n-en.js.
+const T = (s) => (LANG === "en" && (window.TR_EN || {})[s]) || s;
+
 const LOGO = "/img/nacena-logo.png"; // cópia local (antes vinha do Wix)
-const WHATS = "https://wa.me/5511999365624?text=" + encodeURIComponent("Olá! Quero gravar no Nacena. Meu projeto é…");
+const WHATS = "https://wa.me/5511999365624?text=" + encodeURIComponent(L("Olá! Quero gravar no Nacena. Meu projeto é…", "Hi! I'd like to record at Nacena. My project is…"));
 // Foto: caminho local ("/img/...") é usado como está; senão é um ID de imagem do site antigo (Wix).
 const PHOTO = (id, w = 1600, h = 900) => id.startsWith("/") ? id :
   `https://static.wixstatic.com/media/056e84_${id}/v1/fill/w_${w},h_${h},al_c,q_85,enc_avif,quality_auto/foto.jpg`;
@@ -17,13 +24,12 @@ const EDU_ENABLED = false;
 
 const NAV = {
   studio: [
-    ["Início", "/"],
+    [L("Início", "Home"), U("/")],
     // Sem submenus: Serviços e Estúdios levam direto às páginas, que já listam tudo.
-    ["Serviços", "/servicos.html"],
-    ["Estúdios", "/estudios.html"],
-    ["Gravado aqui", "/projetos.html"],
-    // ["Equipamentos", "/#equipamentos"],  // oculto temporariamente (coleção de microfones)
-    ["Contato", "/orcamento.html"],
+    [L("Serviços", "Services"), U("/servicos.html")],
+    [L("Estúdios", "Studios"), U("/estudios.html")],
+    [L("Gravado aqui", "Recorded here"), U("/projetos.html")],
+    [L("Contato", "Contact"), U("/orcamento.html")],
   ],
   cursos: [
     ["Início", `${C}/`],
@@ -38,8 +44,8 @@ function renderHeader() {
   const path = location.pathname;
   const isActive = (href) =>
     href === path ||
-    (href === "/" && path === "/index.html") ||
-    (href === "/estudios.html" && path.startsWith("/estudios/")) || // página de cada estúdio
+    (href === U("/") && path === U("/index.html")) ||
+    (href === U("/estudios.html") && path.startsWith(U("/estudios/"))) || // página de cada estúdio
     (href === `${C}/` && (path === `${C}/index.html` || path === `${C}/curso.html`));
   // O texto do link fica dentro de .nl para o efeito de "rolar" no hover (styles.css).
   const links = NAV[AREA].map(([t, h, kids]) => {
@@ -51,18 +57,22 @@ function renderHeader() {
   const home = AREA === "cursos" ? `${C}/` : "/";
   const brand = AREA === "cursos"
     ? `<a class="logo" href="${home}"><img src="${LOGO}" alt="Nacena"><span class="logo-tag">Educação</span></a>`
-    : `<a class="logo" href="${home}"><img src="${LOGO}" alt="Nacena"></a>`;
+    : `<a class="logo" href="${U(home)}"><img src="${LOGO}" alt="Nacena"></a>`;
   // As duas abas principais do site: Estúdio e Educação.
   const sw = `<nav class="area-switch" aria-label="Área do site">
       <a href="/" class="${AREA === "studio" ? "on" : ""}">Estúdio</a>
       <a href="${C}/" class="${AREA === "cursos" ? "on" : ""}">Educação</a></nav>`;
+  // Botão de idioma: leva para a mesma página na outra língua.
+  const other = LANG === "en" ? (path.replace(/^\/en(?=\/|$)/, "") || "/") : "/en" + path;
+  const langBtn = AREA === "studio"
+    ? `<a class="lang-switch" href="${other}${location.search}" hreflang="${L("en", "pt-BR")}" lang="${L("en", "pt-BR")}" aria-label="${L("English version", "Versão em português")}">${L("EN", "PT")}</a>` : "";
   const actions = AREA === "cursos"
     ? `${sw}<a class="btn outline hide-sm" href="${C}/aluno.html">Minha área</a>`
-    : EDU_ENABLED ? sw : "";
+    : (EDU_ENABLED ? sw : "") + langBtn;
   document.body.insertAdjacentHTML(
     "afterbegin",
     `<header class="site-header"><div class="wrap">
-      <button class="menu-btn" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+      <button class="menu-btn" aria-label="${L("Abrir menu", "Open menu")}"><span></span><span></span><span></span></button>
       ${brand}
       <nav class="nav">${links}</nav>
       <div class="header-actions">${actions}</div>
@@ -75,7 +85,7 @@ function renderHeader() {
     nav.classList.toggle("open", open);
     document.documentElement.classList.toggle("menu-open", open); // trava a rolagem da página por trás
     btn.setAttribute("aria-expanded", open);
-    btn.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+    btn.setAttribute("aria-label", open ? L("Fechar menu", "Close menu") : L("Abrir menu", "Open menu"));
   };
   btn.onclick = () => setMenu(!nav.classList.contains("open"));
   nav.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
@@ -91,7 +101,7 @@ function renderHeader() {
 function renderFooter() {
   // Rodapé do estúdio: só a linha de direitos (logo, links, contato e mapa saíram a pedido do estúdio).
   const studio = `
-      <div class="copy"><span>© ${new Date().getFullYear()} Nacena. Todos os direitos reservados.</span>${EDU_ENABLED ? `<a href="${C}/">Nacena Educação: cursos online ↗</a>` : ""}</div>`;
+      <div class="copy"><span>© ${new Date().getFullYear()} Nacena. ${L("Todos os direitos reservados.", "All rights reserved.")}</span>${EDU_ENABLED ? `<a href="${C}/">Nacena Educação: cursos online ↗</a>` : ""}</div>`;
 
   const cursos = `
       <div class="foot-grid">
@@ -312,7 +322,7 @@ const CHAT_ENABLED = false;
 function renderChat() {
   const store = (k, v) => { try { v === undefined ? (v = localStorage.getItem(k)) : localStorage.setItem(k, v); } catch {} return v; };
   let session = store("nacena_chat_session") || null;
-  const SUGGEST = ["Quais são os estúdios?", "Como peço um orçamento?", "Vocês fazem mixagem?", "Onde fica o estúdio?"];
+  const SUGGEST = ["Quero um orçamento", "Quais são os estúdios?", "Vocês fazem mixagem?", "Onde fica o estúdio?"];
 
   document.body.insertAdjacentHTML("beforeend", `
     <button class="chat-fab" aria-label="Abrir chat"><span class="i-open">💬</span><span class="i-close">✕</span></button>
@@ -339,7 +349,7 @@ function renderChat() {
     sug.innerHTML = SUGGEST.map((q) => `<button type="button">${q}</button>`).join("") + `<a href="/orcamento.html">Pedir orçamento</a>`;
   };
 
-  add("bot", "Olá! 👋 Sou o assistente do Nacena. Posso ajudar com dúvidas sobre os estúdios, serviços e como agendar.");
+  add("bot", "Oi! Aqui é do NaCena. Pode perguntar sobre os estúdios e os serviços, ou montar seu pedido de orçamento comigo: no fim ele vai pronto pro nosso WhatsApp.");
   drawSuggest();
 
   async function send(text) {
@@ -354,7 +364,11 @@ function renderChat() {
       const r = await api("/api/chat", { method: "POST", body: JSON.stringify({ message: text, session }) });
       session = r.session; store("nacena_chat_session", session);
       log.querySelector(".typing")?.remove();
-      add("bot", r.reply, r.online ? "" : `<div class="msg-actions"><a href="/orcamento.html">Pedir orçamento</a><a href="${WHATS}" target="_blank" rel="noopener">WhatsApp</a></div>`);
+      // Pedido de orçamento montado pelo bot: botão que abre o WhatsApp do estúdio com tudo escrito.
+      const actions = r.whatsapp_url
+        ? `<div class="msg-actions"><a class="send" href="${esc(r.whatsapp_url)}" target="_blank" rel="noopener">Mandar no WhatsApp ↗</a></div>`
+        : r.online ? "" : `<div class="msg-actions"><a href="/orcamento.html">Pedir orçamento</a><a href="${WHATS}" target="_blank" rel="noopener">WhatsApp</a></div>`;
+      add("bot", r.reply, actions);
     } catch {
       log.querySelector(".typing")?.remove();
       add("bot", "Não consegui enviar agora. Tente de novo ou fale com a equipe no WhatsApp.");
@@ -419,7 +433,7 @@ function startBgVideo() {
   document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && v.paused && start());
   if (btn) btn.onclick = () => {
     userPaused = !v.paused;
-    if (userPaused) { v.pause(); btn.textContent = "▶"; btn.setAttribute("aria-label", "Tocar vídeo"); }
-    else { v.play(); btn.textContent = "❚❚"; btn.setAttribute("aria-label", "Pausar vídeo"); }
+    if (userPaused) { v.pause(); btn.textContent = "▶"; btn.setAttribute("aria-label", L("Tocar vídeo", "Play video")); }
+    else { v.play(); btn.textContent = "❚❚"; btn.setAttribute("aria-label", L("Pausar vídeo", "Pause video")); }
   };
 }

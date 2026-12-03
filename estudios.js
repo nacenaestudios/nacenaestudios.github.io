@@ -169,3 +169,15 @@ const STUDIOS = [
     photos: ["/img/foto-em-breve.svg"], // sem foto ainda — trocar quando houver fotos do Estúdio D
   },
 ].filter((s) => !s.hidden);
+
+// Coleção de microfones do NaCena (lista do site antigo), compartilhada entre os estúdios.
+// Aparece na página de cada estúdio disponível, logo depois das especificações.
+const MICS = [
+  "Neumann U67", "Neumann M149", "Neumann U47 FET", "Neumann U87", "Neumann U89", "Neumann USM 69",
+  "Neumann TLM 193", "Neumann TLM 103", "Neumann KM 184", "Neumann KM 86",
+  "AKG C12 VR", "AKG 414 XL2", "AKG 414 XLS", "AKG 414 ULS", "AKG 451",
+  "RCA 44-BX", "AEA R88", "Royer R-121", "Peluso P12", "Brauner VALVET", "Josephson C42",
+  "Manley Reference Gold", "Manley Baby Reference", "Blue Bottle", "Blue Blueberry",
+  "Beyerdynamic M88", "Electro-Voice RE20", "Sennheiser MD 421", "Sennheiser MD 431", "Sennheiser MD 441", "Sennheiser e609",
+  "Shure SM7", "Shure SM81",
+];
