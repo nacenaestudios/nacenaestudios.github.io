@@ -54,9 +54,9 @@
   const highlighted = new Set(PROJECTS.flatMap((p) => [norm(`${p.artist}|${p.title}`), p.album ? norm(`${p.artist}|${p.album}`) : ""]));
   const ITEMS = [
     ...PROJECTS.map((p) => ({
-      artist: p.artist, title: p.title, album: p.album, year: p.year || 0, cover: PHOTO(p.cover, 600, 600),
+      artist: p.artist, title: T(p.title), album: p.album, year: p.year || 0, cover: PHOTO(p.cover, 600, 600),
       info: [p.room ? `${L("Estúdio", "Studio")} ${p.room}` : "", (p.services || []).map(T).join(", ")].filter(Boolean).join(" · "),
-      note: T(p.note), guests: p.guests || [], link: p.link, linkLabel: L("Ouvir ↗", "Listen ↗"), popularity: p.popularity || 0,
+      note: T(p.note), guests: p.guests || [], link: p.link, linkLabel: p.type === "Trilha" ? L("Trailer ↗", "Trailer ↗") : L("Ouvir ↗", "Listen ↗"), popularity: p.popularity || 0,
     })),
     ...DISCOGRAPHY.filter((d) => !highlighted.has(norm(`${d.artist}|${d.title}`))).map((d) => ({
       artist: d.artist, title: d.title, year: d.year || 0, cover: d.cover,

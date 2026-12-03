@@ -17,6 +17,18 @@
 
 const PROJECTS = [
   {
+    artist: "Turma da Mônica: Laços",
+    title: "Trilha sonora do filme",
+    popularity: 900,     // estimado (longa de cinema, 2019)
+    type: "Trilha",
+    year: 2019,
+    room: "A",           // [CONFIRMAR] estúdio da gravação da orquestra
+    services: ["Gravação de orquestra"],
+    note: "Filme de Daniel Rezende, baseado na obra de Mauricio de Sousa.",
+    cover: "/img/projetos/turma-da-monica-lacos.jpg",
+    link: "https://www.youtube.com/watch?v=J58_IN4JcOs",
+  },
+  {
     artist: "IZA",
     title: "Rádio ZAZA (O Filme)",
     popularity: 700,     // estimado (≈ 320 mil views em poucos dias)

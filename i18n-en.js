@@ -84,6 +84,8 @@ window.TR_EN = {
   "Sofá e acabamento em madeira do Estúdio D": "Studio D couch and wood finish",
 
   // ---------- Projetos (Gravado aqui) ----------
+  "Trilha sonora do filme": "Film soundtrack",
+  "Filme de Daniel Rezende, baseado na obra de Mauricio de Sousa.": "Film by Daniel Rezende, based on the work of Mauricio de Sousa.",
   "Mixagem": "Mixing",
   "Masterização": "Mastering",
   "Vídeo": "Video",
