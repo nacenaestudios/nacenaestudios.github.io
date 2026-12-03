@@ -72,7 +72,7 @@
               </div>
             </div>` : ""}
 
-          ${!s.unavailable && typeof MICS !== "undefined" ? `
+          ${!s.unavailable && typeof MICS !== "undefined" && SHOW_MICS ? `
             <div class="gear mics" data-reveal>
               <h2 class="room-h">${L("Microfones", "Microphones")}</h2>
               <p class="mics-note">${L("Coleção do NaCena, disponível para todos os estúdios.", "NaCena's collection, available in every studio.")}</p>

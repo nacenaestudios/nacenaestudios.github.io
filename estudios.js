@@ -171,7 +171,9 @@ const STUDIOS = [
 ].filter((s) => !s.hidden);
 
 // Coleção de microfones do NaCena (lista do site antigo), compartilhada entre os estúdios.
-// Aparece na página de cada estúdio disponível, logo depois das especificações.
+// Aparece na página de cada estúdio disponível, logo depois das especificações — quando SHOW_MICS = true.
+// Oculta por enquanto (a pedido do estúdio, até conferir se a lista está atual).
+const SHOW_MICS = false;
 const MICS = [
   "Neumann U67", "Neumann M149", "Neumann U47 FET", "Neumann U87", "Neumann U89", "Neumann USM 69",
   "Neumann TLM 193", "Neumann TLM 103", "Neumann KM 184", "Neumann KM 86",
