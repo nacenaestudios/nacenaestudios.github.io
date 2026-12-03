@@ -89,6 +89,8 @@ window.TR_EN = {
   "Gravação de cordas": "Strings recording",
   "Filme de Alexandre Avancini sobre a história de Edir Macedo.": "Film by Alexandre Avancini about the life of Edir Macedo.",
   "Continuação de Nada a Perder, também dirigida por Alexandre Avancini.": "Sequel to Nada a Perder, also directed by Alexandre Avancini.",
+  "Gravação da trilha completa": "Full soundtrack recording",
+  "Trilha sonora completa gravada no NaCena, vencedora do Kikito de Ouro no Festival de Gramado.": "Full soundtrack recorded at NaCena, winner of the Golden Kikito at the Gramado Film Festival.",
   "Mixagem": "Mixing",
   "Masterização": "Mastering",
   "Vídeo": "Video",

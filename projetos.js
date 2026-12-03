@@ -17,12 +17,24 @@
 
 const PROJECTS = [
   {
+    artist: "Simonal",
+    title: "Trilha sonora do filme",
+    popularity: 950,     // estimado (longa de cinema, 2019; trilha premiada)
+    type: "Trilha",
+    year: 2019,
+    room: "",            // [CONFIRMAR] estúdio
+    services: ["Gravação da trilha completa"],
+    note: "Trilha sonora completa gravada no NaCena, vencedora do Kikito de Ouro no Festival de Gramado.",
+    cover: "/img/projetos/simonal.jpg",   // provisória (imagem do trailer); trocar pelo pôster
+    link: "https://www.youtube.com/watch?v=9zZw9-9UTx0",
+  },
+  {
     artist: "Nada a Perder",
     title: "Trilha sonora do filme",
     popularity: 850,     // estimado (longa de cinema, 2018)
     type: "Trilha",
     year: 2018,
-    room: "",            // [CONFIRMAR] estúdio da gravação das cordas
+    room: "A",           // cordas: sempre no Estúdio A
     services: ["Gravação de cordas"],
     note: "Filme de Alexandre Avancini sobre a história de Edir Macedo.",
     cover: "/img/projetos/nada-a-perder-1.jpg",
@@ -34,7 +46,7 @@ const PROJECTS = [
     popularity: 800,     // estimado (longa de cinema, 2019)
     type: "Trilha",
     year: 2019,
-    room: "",            // [CONFIRMAR] estúdio da gravação das cordas
+    room: "A",           // cordas: sempre no Estúdio A
     services: ["Gravação de cordas"],
     note: "Continuação de Nada a Perder, também dirigida por Alexandre Avancini.",
     cover: "/img/projetos/nada-a-perder-2.jpg",
@@ -198,7 +210,7 @@ const PROJECTS = [
     popularity: 850,
     type: "Álbum",
     year: 2024,
-    room: "",            // [CONFIRMAR] sala da gravação
+    room: "A",           // cordas: sempre no Estúdio A
     services: ["Gravação de cordas, metais e loops"],
     note: "Cordas, metais e loops de violão, guitarra e Rhodes gravados no Nacena.",
     cover: "/img/projetos/mc-hariel-funk-superacao.jpg",
