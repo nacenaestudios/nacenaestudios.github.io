@@ -44,17 +44,19 @@
         <button class="chip" data-sort="recent">Mais recentes</button>
       </div>
     </div>
-    <div class="disco-grid" id="list"></div>
+    <!-- Duas partes: música (discos, singles, sessões) e trilhas de filmes (type: "Trilha" em projetos.js). -->
+    <div id="list"></div>
   </div>
 </section>
 
 <script>
-  // Junta os destaques (projetos.js) com a discografia do Discogs (discografia.js) numa lista só.
+  // Junta os destaques (projetos.js) com a discografia do Discogs (discografia.js) numa lista só;
+  // na tela, separa em "Música" e "Trilhas de filmes".
   const norm = (t) => String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   const highlighted = new Set(PROJECTS.flatMap((p) => [norm(`${p.artist}|${p.title}`), p.album ? norm(`${p.artist}|${p.album}`) : ""]));
   const ITEMS = [
     ...PROJECTS.map((p) => ({
-      artist: p.artist, title: T(p.title), album: p.album, year: p.year || 0, cover: PHOTO(p.cover, 600, 600),
+      artist: p.artist, title: T(p.title), album: p.album, year: p.year || 0, cover: PHOTO(p.cover, 600, 600), film: p.type === "Trilha",
       info: [p.room ? `${L("Estúdio", "Studio")} ${p.room}` : "", (p.services || []).map(T).join(", ")].filter(Boolean).join(" · "),
       note: T(p.note), guests: p.guests || [], link: p.link, linkLabel: p.type === "Trilha" ? L("Trailer ↗", "Trailer ↗") : L("Ouvir ↗", "Listen ↗"), popularity: p.popularity || 0,
     })),
@@ -70,16 +72,24 @@
     const term = norm(q.value.trim());
     const rows = ITEMS.filter((d) => !term || norm(`${d.artist} ${d.title} ${d.album || ""} ${(d.guests || []).join(" ")}`).includes(term))
       .sort((a, b) => sort === "popular" ? b.popularity - a.popularity || b.year - a.year : b.year - a.year || b.popularity - a.popularity);
-    list.innerHTML = rows.length ? rows.map((d) => `
+    const card = (d) => `
       <a class="disco-card" href="${esc(d.link)}" target="_blank" rel="noopener"${d.guests && d.guests.length ? ` title="${L("Convidados", "Guests")}: ${esc(d.guests.join(", "))}"` : ""}>
         <div class="cover">${d.cover
-          ? `<img src="${esc(d.cover)}" alt="${L("Capa de", "Cover of")} ${esc(d.title)}" loading="lazy" decoding="async">`
+          ? `<img src="${esc(d.cover)}" alt="${d.film ? L("Pôster de", "Poster of") : L("Capa de", "Cover of")} ${esc(d.film ? d.artist : d.title)}" loading="lazy" decoding="async">`
           : `<div class="no-cover"><span>${esc(d.artist)}</span></div>`}<span class="go">${d.linkLabel}</span></div>
         <b>${esc(d.artist)}</b>
         <span>${esc(d.title)}${d.album ? ` · ${L("álbum", "album")} ${esc(d.album)}` : ""}</span>
         <small>${[d.year || "", d.info].filter(Boolean).map(esc).join(" · ")}</small>
         ${d.note ? `<small class="note">${esc(d.note)}</small>` : ""}
-      </a>`).join("") : `<p class="lead">${L("Nenhum projeto encontrado para", "No projects found for")} “${esc(q.value)}”.</p>`;
+      </a>`;
+    const parts = [["musica", L("Música", "Music"), rows.filter((d) => !d.film)], ["trilhas", L("Trilhas de filmes", "Film soundtracks"), rows.filter((d) => d.film)]]
+      .filter(([, , r]) => r.length);
+    // atalhos para cada parte (a de filmes fica depois de muitos discos)
+    const jump = parts.length > 1 ? `<nav class="proj-jump">${parts.map(([id, title, r]) => `<a href="#${id}">${title} <small>${r.length}</small></a>`).join("")}</nav>` : "";
+    list.innerHTML = parts.length ? jump + parts.map(([id, title, r]) => `
+      <h2 class="proj-h" id="${id}">${title} <small>${r.length}</small></h2>
+      <div class="disco-grid">${r.map(card).join("")}</div>`).join("")
+      : `<p class="lead">${L("Nenhum projeto encontrado para", "No projects found for")} “${esc(q.value)}”.</p>`;
   }
   q.addEventListener("input", draw);
   document.getElementById("sort").addEventListener("click", (e) => {

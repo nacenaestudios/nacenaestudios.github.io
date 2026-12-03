@@ -1175,3 +1175,14 @@ body:not([data-area="cursos"]) .site-footer { padding: 24px 0; }
 .mics-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0 28px; }
 .mics-list li { padding: 10px 0; border-bottom: 1px solid var(--line); color: rgba(255,255,255,.85); font-size: 15px; }
 .cc-fallback { margin-top: 18px; font-size: 14px; color: rgba(255,255,255,.7); }
+
+/* Gravado aqui: subtítulos "Música" e "Trilhas de filmes" */
+.proj-h { font-size: clamp(22px, 2.6vw, 32px); margin: clamp(36px, 5vw, 56px) 0 20px; padding-top: 22px; border-top: 1px solid var(--line); }
+#list > .proj-h:first-child { margin-top: 8px; }
+.proj-h small { font-size: 14px; font-weight: 400; color: var(--muted); margin-left: 6px; }
+.proj-jump { display: flex; flex-wrap: wrap; gap: 10px; margin: 4px 0 4px; }
+.proj-jump a { text-decoration: none; color: #fff; font-size: 14px; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 7px 14px; transition: border-color .2s, color .2s; }
+.proj-jump a:hover { border-color: var(--accent); color: var(--accent); }
+.proj-jump small { color: var(--muted); margin-left: 4px; }
+.proj-h { scroll-margin-top: 90px; }
+#list > .proj-jump + .proj-h { margin-top: 24px; }
