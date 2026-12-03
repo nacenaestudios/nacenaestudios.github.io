@@ -17,6 +17,30 @@
 
 const PROJECTS = [
   {
+    artist: "A Menina que Matou os Pais",
+    title: "Trilha sonora do filme",
+    popularity: 870,     // estimado (longa, Prime Video, 2021)
+    type: "Trilha",
+    year: 2021,
+    room: "A",           // orquestra: Estúdio A
+    services: ["Gravação de orquestra"],
+    note: "Filme de Maurício Eça baseado no caso Richthofen, lançado junto com O Menino que Matou Meus Pais.",
+    cover: "/img/projetos/menina-que-matou.jpg",
+    link: "https://www.youtube.com/watch?v=-wQyssgiDh4",
+  },
+  {
+    artist: "O Menino que Matou Meus Pais",
+    title: "Trilha sonora do filme",
+    popularity: 860,     // estimado (longa, Prime Video, 2021)
+    type: "Trilha",
+    year: 2021,
+    room: "A",           // orquestra: Estúdio A
+    services: ["Gravação de orquestra"],
+    note: "A mesma história contada pelo outro lado, também dirigida por Maurício Eça.",
+    cover: "/img/projetos/menino-que-matou.jpg",
+    link: "https://www.youtube.com/watch?v=-wQyssgiDh4",
+  },
+  {
     artist: "Simonal",
     title: "Trilha sonora do filme",
     popularity: 950,     // estimado (longa de cinema, 2019; trilha premiada)

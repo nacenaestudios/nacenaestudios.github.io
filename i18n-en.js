@@ -91,6 +91,8 @@ window.TR_EN = {
   "Continuação de Nada a Perder, também dirigida por Alexandre Avancini.": "Sequel to Nada a Perder, also directed by Alexandre Avancini.",
   "Gravação da trilha completa": "Full soundtrack recording",
   "Trilha sonora completa gravada no NaCena, vencedora do Kikito de Ouro no Festival de Gramado.": "Full soundtrack recorded at NaCena, winner of the Golden Kikito at the Gramado Film Festival.",
+  "Filme de Maurício Eça baseado no caso Richthofen, lançado junto com O Menino que Matou Meus Pais.": "Film by Maurício Eça based on the Richthofen case, released alongside O Menino que Matou Meus Pais.",
+  "A mesma história contada pelo outro lado, também dirigida por Maurício Eça.": "The same story told from the other side, also directed by Maurício Eça.",
   "Mixagem": "Mixing",
   "Masterização": "Mastering",
   "Vídeo": "Video",
