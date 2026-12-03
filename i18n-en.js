@@ -86,6 +86,9 @@ window.TR_EN = {
   // ---------- Projetos (Gravado aqui) ----------
   "Trilha sonora do filme": "Film soundtrack",
   "Filme de Daniel Rezende, baseado na obra de Mauricio de Sousa.": "Film by Daniel Rezende, based on the work of Mauricio de Sousa.",
+  "Gravação de cordas": "Strings recording",
+  "Filme de Alexandre Avancini sobre a história de Edir Macedo.": "Film by Alexandre Avancini about the life of Edir Macedo.",
+  "Continuação de Nada a Perder, também dirigida por Alexandre Avancini.": "Sequel to Nada a Perder, also directed by Alexandre Avancini.",
   "Mixagem": "Mixing",
   "Masterização": "Mastering",
   "Vídeo": "Video",

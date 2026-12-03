@@ -17,6 +17,30 @@
 
 const PROJECTS = [
   {
+    artist: "Nada a Perder",
+    title: "Trilha sonora do filme",
+    popularity: 850,     // estimado (longa de cinema, 2018)
+    type: "Trilha",
+    year: 2018,
+    room: "",            // [CONFIRMAR] estúdio da gravação das cordas
+    services: ["Gravação de cordas"],
+    note: "Filme de Alexandre Avancini sobre a história de Edir Macedo.",
+    cover: "/img/projetos/nada-a-perder-1.jpg",
+    link: "https://www.youtube.com/watch?v=1v8vvC3gYw8",
+  },
+  {
+    artist: "Nada a Perder 2",
+    title: "Trilha sonora do filme",
+    popularity: 800,     // estimado (longa de cinema, 2019)
+    type: "Trilha",
+    year: 2019,
+    room: "",            // [CONFIRMAR] estúdio da gravação das cordas
+    services: ["Gravação de cordas"],
+    note: "Continuação de Nada a Perder, também dirigida por Alexandre Avancini.",
+    cover: "/img/projetos/nada-a-perder-2.jpg",
+    link: "https://www.youtube.com/watch?v=dsDDrBx8hQ4",
+  },
+  {
     artist: "Turma da Mônica: Laços",
     title: "Trilha sonora do filme",
     popularity: 900,     // estimado (longa de cinema, 2019)
